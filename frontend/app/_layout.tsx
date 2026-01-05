@@ -16,9 +16,9 @@ export default function RootLayout() {
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <QueryClientProvider client={queryClient}>
-        <Stack screenOptions={{ headerShown: false }}>
-          <Stack.Screen name="index" />
+        <Stack screenOptions={{ headerShown: false }} initialRouteName="(tabs)">
           <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="index" options={{ href: null }} />
           <Stack.Screen name="student-detail" options={{ presentation: 'modal' }} />
           <Stack.Screen name="add-student" options={{ presentation: 'modal' }} />
           <Stack.Screen name="add-ezber-program" options={{ presentation: 'modal' }} />
