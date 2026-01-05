@@ -184,7 +184,10 @@ async def create_student(student: StudentCreate):
 
 @api_router.get("/students", response_model=List[dict])
 async def get_students():
-    students = await db.students.find().sort('created_at', -1).to_list(1000)
+    students = await db.students.find(
+        {},
+        {"name": 1, "surname": 1, "phone": 1, "school": 1, "class_name": 1, "created_at": 1}
+    ).sort('created_at', -1).limit(100).to_list(100)
     return [serialize_doc(s) for s in students]
 
 @api_router.get("/students/{student_id}", response_model=dict)
