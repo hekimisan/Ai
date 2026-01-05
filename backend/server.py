@@ -305,7 +305,10 @@ async def create_quran_reading(reading: QuranReadingCreate):
 
 @api_router.get("/quran-readings/student/{student_id}", response_model=List[dict])
 async def get_student_quran_readings(student_id: str):
-    readings = await db.quran_readings.find({"student_id": student_id}).sort('date', -1).to_list(1000)
+    readings = await db.quran_readings.find(
+        {"student_id": student_id},
+        {"student_id": 1, "sure_name": 1, "ayet_range": 1, "quality": 1, "notes": 1, "date": 1}
+    ).sort('date', -1).limit(200).to_list(200)
     return [serialize_doc(r) for r in readings]
 
 @api_router.delete("/quran-readings/{reading_id}")
