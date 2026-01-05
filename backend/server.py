@@ -189,7 +189,10 @@ async def get_students():
 
 @api_router.get("/students/{student_id}", response_model=dict)
 async def get_student(student_id: str):
-    student = await db.students.find_one({"_id": ObjectId(student_id)})
+    try:
+        student = await db.students.find_one({"_id": ObjectId(student_id)})
+    except Exception:
+        raise HTTPException(status_code=400, detail="Invalid student ID format")
     if not student:
         raise HTTPException(status_code=404, detail="Student not found")
     return serialize_doc(student)
