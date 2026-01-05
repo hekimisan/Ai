@@ -242,7 +242,10 @@ async def create_ezber_program(program: EzberProgramCreate):
 
 @api_router.get("/ezber-programs", response_model=List[dict])
 async def get_ezber_programs():
-    programs = await db.ezber_programs.find().sort('created_at', -1).to_list(1000)
+    programs = await db.ezber_programs.find(
+        {},
+        {"name": 1, "description": 1, "type": 1, "created_at": 1}
+    ).sort('created_at', -1).limit(100).to_list(100)
     return [serialize_doc(p) for p in programs]
 
 @api_router.delete("/ezber-programs/{program_id}")
