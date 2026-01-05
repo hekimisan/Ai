@@ -6,8 +6,12 @@ export default function Index() {
   const router = useRouter();
 
   useEffect(() => {
-    // Navigate to main tabs immediately
-    router.replace('/(tabs)');
+    // Navigate to main tabs with a small delay to ensure layout is mounted
+    const timer = setTimeout(() => {
+      router.replace('/(tabs)');
+    }, 100);
+    
+    return () => clearTimeout(timer);
   }, []);
 
   return (
