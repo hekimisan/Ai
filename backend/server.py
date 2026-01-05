@@ -369,7 +369,10 @@ async def create_risale_reading(reading: RisaleReadingCreate):
 
 @api_router.get("/risale-readings/student/{student_id}", response_model=List[dict])
 async def get_student_risale_readings(student_id: str):
-    readings = await db.risale_readings.find({"student_id": student_id}).sort('date', -1).to_list(1000)
+    readings = await db.risale_readings.find(
+        {"student_id": student_id},
+        {"student_id": 1, "risale_name": 1, "pages": 1, "notes": 1, "date": 1}
+    ).sort('date', -1).limit(200).to_list(200)
     return [serialize_doc(r) for r in readings]
 
 @api_router.delete("/risale-readings/{reading_id}")
