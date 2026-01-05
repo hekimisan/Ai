@@ -269,7 +269,10 @@ async def create_ezber_record(record: EzberRecordCreate):
 
 @api_router.get("/ezber-records/student/{student_id}", response_model=List[dict])
 async def get_student_ezber_records(student_id: str):
-    records = await db.ezber_records.find({"student_id": student_id}).sort('date', -1).to_list(1000)
+    records = await db.ezber_records.find(
+        {"student_id": student_id},
+        {"student_id": 1, "program_id": 1, "sure_name": 1, "ayet_start": 1, "ayet_end": 1, "status": 1, "quality": 1, "notes": 1, "date": 1}
+    ).sort('date', -1).limit(200).to_list(200)
     return [serialize_doc(r) for r in records]
 
 @api_router.put("/ezber-records/{record_id}", response_model=dict)
