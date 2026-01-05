@@ -330,7 +330,10 @@ async def create_homework(homework: HomeworkCreate):
 
 @api_router.get("/homework/student/{student_id}", response_model=List[dict])
 async def get_student_homework(student_id: str):
-    homework = await db.homework.find({"student_id": student_id}).sort('created_at', -1).to_list(1000)
+    homework = await db.homework.find(
+        {"student_id": student_id},
+        {"student_id": 1, "title": 1, "description": 1, "due_date": 1, "status": 1, "created_at": 1, "submitted_date": 1}
+    ).sort('created_at', -1).limit(200).to_list(200)
     return [serialize_doc(h) for h in homework]
 
 @api_router.put("/homework/{homework_id}", response_model=dict)
