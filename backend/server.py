@@ -213,7 +213,10 @@ async def update_student(student_id: str, student: StudentCreate):
 
 @api_router.delete("/students/{student_id}")
 async def delete_student(student_id: str):
-    result = await db.students.delete_one({"_id": ObjectId(student_id)})
+    try:
+        result = await db.students.delete_one({"_id": ObjectId(student_id)})
+    except Exception:
+        raise HTTPException(status_code=400, detail="Invalid student ID format")
     if result.deleted_count == 0:
         raise HTTPException(status_code=404, detail="Student not found")
     # Delete related records
