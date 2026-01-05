@@ -337,14 +337,14 @@ frontend:
 metadata:
   created_by: "main_agent"
   version: "1.0"
-  test_sequence: 1
-  run_ui: false
+  test_sequence: 2
+  run_ui: true
 
 test_plan:
   current_focus:
-    - "Backend testing completed successfully"
+    - "All frontend screens and functionality"
   stuck_tasks: []
-  test_all: false
+  test_all: true
   test_priority: "high_first"
 
 agent_communication:
@@ -352,3 +352,5 @@ agent_communication:
     message: "Phase 1 implementation complete. All major features implemented: Student management, Ezber programs, Quran/Homework/Risale tracking, Attendance system, and Reports. Backend tested with curl for basic endpoints. Need comprehensive backend testing before frontend testing."
   - agent: "testing"
     message: "Comprehensive backend testing completed successfully. All 8 backend API groups tested with 30/30 tests passing. Fixed ObjectId error handling issue. All CRUD operations, cascading deletes, statistics endpoints, and error handling working correctly. Backend is ready for production use."
+  - agent: "main"
+    message: "User approved frontend testing. Starting comprehensive UI/UX testing of all screens and features."
