@@ -199,10 +199,13 @@ async def get_student(student_id: str):
 
 @api_router.put("/students/{student_id}", response_model=dict)
 async def update_student(student_id: str, student: StudentCreate):
-    result = await db.students.update_one(
-        {"_id": ObjectId(student_id)},
-        {"$set": student.dict()}
-    )
+    try:
+        result = await db.students.update_one(
+            {"_id": ObjectId(student_id)},
+            {"$set": student.dict()}
+        )
+    except Exception:
+        raise HTTPException(status_code=400, detail="Invalid student ID format")
     if result.matched_count == 0:
         raise HTTPException(status_code=404, detail="Student not found")
     updated = await db.students.find_one({"_id": ObjectId(student_id)})
