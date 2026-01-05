@@ -393,7 +393,10 @@ async def create_attendance(attendance: AttendanceCreate):
 
 @api_router.get("/attendance/student/{student_id}", response_model=List[dict])
 async def get_student_attendance(student_id: str):
-    attendance = await db.attendance.find({"student_id": student_id}).sort('date', -1).to_list(1000)
+    attendance = await db.attendance.find(
+        {"student_id": student_id},
+        {"student_id": 1, "date": 1, "status": 1, "notes": 1}
+    ).sort('date', -1).limit(200).to_list(200)
     return [serialize_doc(a) for a in attendance]
 
 @api_router.get("/attendance/date/{date_str}", response_model=List[dict])
@@ -404,9 +407,10 @@ async def get_attendance_by_date(date_str: str):
         start_date = target_date.replace(hour=0, minute=0, second=0, microsecond=0)
         end_date = target_date.replace(hour=23, minute=59, second=59, microsecond=999999)
         
-        attendance = await db.attendance.find({
-            "date": {"$gte": start_date, "$lte": end_date}
-        }).to_list(1000)
+        attendance = await db.attendance.find(
+            {"date": {"$gte": start_date, "$lte": end_date}},
+            {"student_id": 1, "date": 1, "status": 1, "notes": 1}
+        ).limit(500).to_list(500)
         return [serialize_doc(a) for a in attendance]
     except:
         raise HTTPException(status_code=400, detail="Invalid date format")
